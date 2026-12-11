@@ -201,7 +201,7 @@ def _serve(args: argparse.Namespace) -> int:
             return 1
         settings.tts.launch.autostart = True
     app = create_app(settings)
-    print(f"http://{HOST}:{settings.server.port}/ を開いてください（この PC からだけ使えます）。", flush=True)
+    print(f"http://{HOST}:{settings.server.port}/ を開いてください。", flush=True)
     app.state.suggest.start()  # 埋め込みモデルと索引は裏で用意する（その間は BM25 で答える）
     app.state.token_counter.warm()  # トークナイザーも裏で読み込み、最初のトークン数の表示を待たせない
     uvicorn.run(

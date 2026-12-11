@@ -18,6 +18,6 @@
 - 文書とテイクの保存（`data/documents/`）：自動保存、`revision` による衝突の検出、テイク履歴（星・メモ・本文の差分・A/B の聞き比べ・書き出し）。
 - 声の登録：ファイルやテイクから TTS サーバーに参照音声を登録し、日本語の表示名とメモを残す。
 - TTS サーバーの起動・停止：設定 `[tts.launch]` のコマンドを本アプリから起動し、本アプリが起動したものだけを止める。
-- 起動した PC からだけ使う：`127.0.0.1` で待ち受け、Host・Origin を検査する（悪意のあるサイトからの DNS リバインディングと書き込み要求を防ぐ）。
+- 接続元の検査：`127.0.0.1` で待ち受け、Host・Origin を検査する（悪意のあるサイトからの DNS リバインディングと書き込み要求を防ぐ）。
 - 幅の狭い画面：幅 820px 未満でパネルを下からのシートに。
 - LLM のプロファイル：OpenAI 互換の API を設定で切り替える。キーのいらない接続先（`api_key_env = ""`）、`response_format = "json_object"`、`max_tokens_param = "max_completion_tokens"`。設定例に Meta・OpenAI・Gemini・OpenRouter・Ollama。既定は Meta の `muse-ember-1.1`（Standard モデル。送った内容は学習に使われない）。

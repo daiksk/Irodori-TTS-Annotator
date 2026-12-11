@@ -17,7 +17,7 @@ def _repo_path(value: str) -> Path:
     return p if p.is_absolute() else REPO_ROOT / p
 
 
-HOST = "127.0.0.1"  # 起動した PC からだけ使う。別の端末からの接続は想定しない（認証を持たない）
+HOST = "127.0.0.1"
 
 
 class ServerSettings(BaseModel):
