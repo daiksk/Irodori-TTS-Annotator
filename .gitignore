@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Web
+node_modules/
+web/dist/
+
+# Local settings and secrets
+annotator.toml
+.env
+
+# Generated data
+specs/*/index/
+data/
+
+# 本家 Irodori-TTS のファイル（再配布しない。`irodori-annotator spec fetch` で取得する）
+specs/*/tags.csv
+specs/*/tag_examples.md
+specs/*/*.part
+
+# LLM の出力（利用者が自分の API キーで作る。README「タグ辞書の構築」）
+specs/*/dictionary.jsonl
+specs/*/dictionary.partial.jsonl
+tests/eval/retrieval_set.jsonl
+tests/eval/retrieval_qrels.jsonl
+
+# Editor
+.vscode/
+.idea/
+
+# agent（ローカルの作業メモと設定）
+CLAUDE.md
+deny.json

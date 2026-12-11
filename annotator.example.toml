@@ -1,0 +1,103 @@
+# annotator.toml にコピーして使う（annotator.toml は Git 管理外）。
+# 省略した項目は既定値になる。
+
+[server]
+port = 7880                      # 127.0.0.1 のこのポートで待ち受ける（起動した PC からだけ使える）
+
+[tts]
+base_url = "http://127.0.0.1:8088"
+# api_key_env = "IRODORI_API_KEY"  # TTS サーバーに API キーがあるとき、その環境変数名（キー自体は .env に書く）
+timeout = 600                      # 生成の待ち時間（秒）
+
+# Irodori-TTS-Server を本アプリから起動・停止する（これを書いたときだけ、生成パネルに「起動」ボタンが出る）。
+# [tts.launch]
+# command = ["uv", "run", "--no-sync", "python", "-m", "irodori_openai_tts", "--host", "127.0.0.1", "--port", "8088"]
+# cwd = "C:/path/to/Irodori-TTS-Server"
+# env = { IRODORI_EMPTY_CACHE_INTERVAL = "1" }   # 親の環境変数に足す
+# autostart = false          # serve と同時に起動する（serve --with-tts でも同じ）
+# stop_on_exit = true        # 本アプリの終了時に、本アプリが起動したものを止める
+# idle_stop_minutes = 0      # 最後の生成からこの分数で止める。0 なら止めない
+# ready_timeout = 300        # 起動してから health が通るまで待つ秒数
+# log_file = "data/tts-server.log"
+
+[spec]
+pack = "irodori-v5"
+
+[models]
+cache_dir = "data/models"        # 埋め込みモデルの保存先（リポジトリ直下からの相対パス、絶対パスも可）
+
+[suggest]
+enabled = true                   # false なら埋め込みを使わず BM25 だけで答える
+model = "cl-nagoya/ruri-v3-130m" # 日本語訳の索引に使う埋め込みモデル
+tier_alpha = 0.5                 # tier の加点（0 で無効）
+
+[llm]
+default = "meta"                 # 使うプロファイル。CLI では --profile で一時的に替えられる
+
+# 接続先は OpenAI 互換の Chat Completions API。キーそのものは .env に書き、ここには環境変数の名前だけを書く。
+#   api_key_env       … キーの環境変数名。空文字ならキーを使わない（ローカルの LLM）
+#   reasoning_effort  … 推論の深さ。対応していないモデルでは空文字にする（送らない）
+#   response_format   … "json_schema"（スキーマを API に渡す。既定）か "json_object"（JSON であることだけを求め、スキーマはプロンプトに書く）
+#   max_tokens_param  … 出力の上限を送る名前。OpenAI の推論モデルは "max_completion_tokens"
+#   pricing           … 費用の見積もり（dry-run と評価の表示）にだけ使う。各社の料金表の値（100 万トークンあたりのドル）
+# どの API を使う場合も、その API の利用規約・利用ポリシー・データの扱いに従うこと（README「LLM の選び方」）。
+
+[llm.profiles.meta]
+base_url = "https://api.meta.ai/v1"
+model = "muse-ember-1.1"         # Standard モデル（送った内容は Meta の学習に使われない）
+# model = "muse-spark-1.3-contributor"  # Contributor モード：安いが、送った内容と応答が Meta の学習に使われる
+api_key_env = "META_API_KEY"
+reasoning_effort = "low"
+# temperature = 0.7              # 指定したときだけ送る
+response_format = "json_schema"
+concurrency = 8
+timeout = 600
+max_tokens = 16000
+max_retries = 5
+
+[llm.profiles.meta.pricing]
+input_per_million = 0.07         # muse-ember-1.1。Contributor モードなら 0.10 / 0.20
+output_per_million = 0.35
+
+# 以下はほかの API の例。使うときはコメントを外し、[llm] default をその名前にする。モデル名は各社の一覧で確かめる。
+
+# [llm.profiles.openai]
+# base_url = "https://api.openai.com/v1"
+# model = "gpt-5.4-mini"
+# api_key_env = "OPENAI_API_KEY"
+# reasoning_effort = "low"
+# max_tokens_param = "max_completion_tokens"
+# [llm.profiles.openai.pricing]
+# input_per_million = 0.0        # 料金表の値を書く
+# output_per_million = 0.0
+
+# [llm.profiles.gemini]
+# base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
+# model = "gemini-2.5-flash"
+# api_key_env = "GEMINI_API_KEY"
+# reasoning_effort = "low"
+
+# [llm.profiles.openrouter]
+# base_url = "https://openrouter.ai/api/v1"
+# model = "openai/gpt-5.4-mini"   # 「提供元/モデル名」。json_schema に対応したモデルを選ぶ
+# api_key_env = "OPENROUTER_API_KEY"
+# reasoning_effort = ""
+
+# [llm.profiles.ollama]
+# base_url = "http://127.0.0.1:11434/v1"   # LM Studio なら http://127.0.0.1:1234/v1
+# model = "qwen3:14b"
+# api_key_env = ""               # キーは要らない
+# reasoning_effort = ""
+# response_format = "json_object"
+# concurrency = 1                # 手元の GPU 1 枚なら 1〜2
+# timeout = 1800
+
+[autotag]
+chunk_min_chars = 300            # 自動タグ付けの 1 リクエストあたりの本文の文字数（タグは数えない）
+chunk_max_chars = 600
+chunk_hard_max_chars = 1500      # 区間タグの外で切れないときだけ、ここまで伸ばす
+context_chars = 600              # 直前の文脈として渡す文字数
+
+[storage]
+dir = "data/documents"           # 文書とテイクの保存先（削除した文書は隣の data/trash へ移る）
+# voice_notes = "data/voice_notes.json"  # 本アプリで登録した声のメモ

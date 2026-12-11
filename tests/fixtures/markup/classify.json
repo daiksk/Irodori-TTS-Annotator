@@ -1,0 +1,124 @@
+{
+ "cases": [
+  {
+   "input": "soft breathy giggle",
+   "kind": "event",
+   "category": "laugh"
+  },
+  {
+   "input": "brief pause",
+   "kind": "pause",
+   "category": "pause"
+  },
+  {
+   "input": "breathy",
+   "kind": "delivery",
+   "category": "voice"
+  },
+  {
+   "input": "calm narrative tone",
+   "kind": "delivery",
+   "category": "narration"
+  },
+  {
+   "input": "shy",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": "soft gasp of surprise",
+   "kind": "event",
+   "category": "breath"
+  },
+  {
+   "input": "laughing through speech",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": "Soft Breathy Giggle",
+   "kind": "event",
+   "category": "laugh"
+  },
+  {
+   "input": "  sob!  ",
+   "kind": "event",
+   "category": "cry"
+  },
+  {
+   "input": "long weary sigh",
+   "kind": "event",
+   "category": "breath"
+  },
+  {
+   "input": "deliberate throat clear",
+   "kind": "event",
+   "category": "vocal"
+  },
+  {
+   "input": "clear throat",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": "whispering narration",
+   "kind": "delivery",
+   "category": "narration"
+  },
+  {
+   "input": "matter-of-fact",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": "",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": "-pause-",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": " Brief Pause ",
+   "kind": "pause",
+   "category": "pause"
+  },
+  {
+   "input": "breath/sigh",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": "a,b sigh",
+   "kind": "event",
+   "category": "breath"
+  },
+  {
+   "input": "fast-paced",
+   "kind": "delivery",
+   "category": "emotion"
+  },
+  {
+   "input": "SOFT　SIGH",
+   "kind": "event",
+   "category": "breath"
+  },
+  {
+   "input": "soft sigh",
+   "kind": "event",
+   "category": "breath"
+  },
+  {
+   "input": "ÉCLAT sigh",
+   "kind": "event",
+   "category": "breath"
+  },
+  {
+   "input": "sighs of relief",
+   "kind": "event",
+   "category": "breath"
+  }
+ ]
+}

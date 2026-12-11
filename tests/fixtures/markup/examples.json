@@ -1,0 +1,364 @@
+{
+  "cases": [
+    {
+      "name":"own 001: One delivery tag at the start",
+      "input":"[calm, matter-of-fact]次の電車は、十時五分に到着します。",
+      "tokens":[["free","[calm, matter-of-fact]"],["text","次の電車は、十時五分に到着します。"]],
+      "descriptions":[["calm","matter-of-fact"]],
+      "tag_kinds":["delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"次の電車は、十時五分に到着します。"
+    },
+    {
+      "name":"own 002: Delivery tag, then a breath at a sentence break",
+      "input":"[gentle, warm]今日はここまでにしましょう。[soft breathy sigh]少し休んでから、また始めればいいから。",
+      "tokens":[["free","[gentle, warm]"],["text","今日はここまでにしましょう。"],["free","[soft breathy sigh]"],["text","少し休んでから、また始めればいいから。"]],
+      "descriptions":[["gentle","warm"],["soft breathy sigh"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"今日はここまでにしましょう。少し休んでから、また始めればいいから。"
+    },
+    {
+      "name":"own 003: Two delivery tags for two speakers' moods",
+      "input":"[cheerful]おはよう、いい天気だね![tired]うん……でも、まだ眠いよ。",
+      "tokens":[["free","[cheerful]"],["text","おはよう、いい天気だね!"],["free","[tired]"],["text","うん……でも、まだ眠いよ。"]],
+      "descriptions":[["cheerful"],["tired"]],
+      "tag_kinds":["delivery","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"おはよう、いい天気だね!うん……でも、まだ眠いよ。"
+    },
+    {
+      "name":"own 004: Laughing at the start of a line",
+      "input":"[laughing]ちょっと待って、それはずるいって![playful]もう一回やり直しね。",
+      "tokens":[["free","[laughing]"],["text","ちょっと待って、それはずるいって!"],["free","[playful]"],["text","もう一回やり直しね。"]],
+      "descriptions":[["laughing"],["playful"]],
+      "tag_kinds":["event","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"ちょっと待って、それはずるいって!もう一回やり直しね。"
+    },
+    {
+      "name":"own 005: A brief pause between clauses",
+      "input":"[serious]結論から言います。[brief pause]この計画は、延期します。",
+      "tokens":[["free","[serious]"],["text","結論から言います。"],["free","[brief pause]"],["text","この計画は、延期します。"]],
+      "descriptions":[["serious"],["brief pause"]],
+      "tag_kinds":["delivery","pause"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"結論から言います。この計画は、延期します。"
+    },
+    {
+      "name":"own 006: A long pause before the answer",
+      "input":"[hesitant]えっと、その……[long pause][shy]実は、まだ決めてないんだ。",
+      "tokens":[["free","[hesitant]"],["text","えっと、その……"],["free","[long pause]"],["free","[shy]"],["text","実は、まだ決めてないんだ。"]],
+      "descriptions":[["hesitant"],["long pause"],["shy"]],
+      "tag_kinds":["delivery","pause","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"えっと、その……実は、まだ決めてないんだ。"
+    },
+    {
+      "name":"own 007: Quick inhale before surprise",
+      "input":"[quick inhale][surprised]え、もう終わったの?",
+      "tokens":[["free","[quick inhale]"],["free","[surprised]"],["text","え、もう終わったの?"]],
+      "descriptions":[["quick inhale"],["surprised"]],
+      "tag_kinds":["event","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"え、もう終わったの?"
+    },
+    {
+      "name":"own 008: Sharp gasp then a fearful line",
+      "input":"[sharp gasp][nervous]今の音、聞こえた?",
+      "tokens":[["free","[sharp gasp]"],["free","[nervous]"],["text","今の音、聞こえた?"]],
+      "descriptions":[["sharp gasp"],["nervous"]],
+      "tag_kinds":["event","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"今の音、聞こえた?"
+    },
+    {
+      "name":"own 009: Relieved sigh after good news",
+      "input":"[relieved sigh][relieved]よかった、間に合ったんだね。",
+      "tokens":[["free","[relieved sigh]"],["free","[relieved]"],["text","よかった、間に合ったんだね。"]],
+      "descriptions":[["relieved sigh"],["relieved"]],
+      "tag_kinds":["event","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"よかった、間に合ったんだね。"
+    },
+    {
+      "name":"own 010: Clearing throat before a speech",
+      "input":"[clearing throat][confident]それでは、発表を始めます。",
+      "tokens":[["free","[clearing throat]"],["free","[confident]"],["text","それでは、発表を始めます。"]],
+      "descriptions":[["clearing throat"],["confident"]],
+      "tag_kinds":["delivery","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"それでは、発表を始めます。"
+    },
+    {
+      "name":"own 011: Soft chuckle in the middle",
+      "input":"[teasing]本当に一人でできるの?[soft chuckle]手伝ってあげようか。",
+      "tokens":[["free","[teasing]"],["text","本当に一人でできるの?"],["free","[soft chuckle]"],["text","手伝ってあげようか。"]],
+      "descriptions":[["teasing"],["soft chuckle"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"本当に一人でできるの?手伝ってあげようか。"
+    },
+    {
+      "name":"own 012: Soft giggle at the end",
+      "input":"[playful]それ、内緒にしておいてね。[soft giggle]",
+      "tokens":[["free","[playful]"],["text","それ、内緒にしておいてね。"],["free","[soft giggle]"]],
+      "descriptions":[["playful"],["soft giggle"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"それ、内緒にしておいてね。"
+    },
+    {
+      "name":"own 013: Humming before speaking",
+      "input":"[soft hum][cheerful]今日のお昼は、何にしようかな。",
+      "tokens":[["free","[soft hum]"],["free","[cheerful]"],["text","今日のお昼は、何にしようかな。"]],
+      "descriptions":[["soft hum"],["cheerful"]],
+      "tag_kinds":["event","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"今日のお昼は、何にしようかな。"
+    },
+    {
+      "name":"own 014: Panting after running",
+      "input":"[panting][breathless]はあ、はあ……やっと、着いた。",
+      "tokens":[["free","[panting]"],["free","[breathless]"],["text","はあ、はあ……やっと、着いた。"]],
+      "descriptions":[["panting"],["breathless"]],
+      "tag_kinds":["event","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"はあ、はあ……やっと、着いた。"
+    },
+    {
+      "name":"own 015: Cough in the middle of a line",
+      "input":"[tired]昨日から、ちょっと喉が……[cough]ごめん、大丈夫。",
+      "tokens":[["free","[tired]"],["text","昨日から、ちょっと喉が……"],["free","[cough]"],["text","ごめん、大丈夫。"]],
+      "descriptions":[["tired"],["cough"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"昨日から、ちょっと喉が……ごめん、大丈夫。"
+    },
+    {
+      "name":"own 016: Groan of frustration",
+      "input":"[groan][frustrated]また最初からやり直しか。",
+      "tokens":[["free","[groan]"],["free","[frustrated]"],["text","また最初からやり直しか。"]],
+      "descriptions":[["groan"],["frustrated"]],
+      "tag_kinds":["event","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"また最初からやり直しか。"
+    },
+    {
+      "name":"own 017: Whisper scope for a secret",
+      "input":"[nervous]ねえ、聞いて。<whisper>先生、明日休みなんだって。</whisper>",
+      "tokens":[["free","[nervous]"],["text","ねえ、聞いて。"],["open","<whisper>"],["text","先生、明日休みなんだって。"],["close","</whisper>"]],
+      "descriptions":[["nervous"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["whisper",2,4,0]],
+      "diagnostics":[],
+      "plain_text":"ねえ、聞いて。先生、明日休みなんだって。"
+    },
+    {
+      "name":"own 018: Soft scope for a gentle line",
+      "input":"<soft>[gentle]大丈夫、ここにいるからね。</soft>",
+      "tokens":[["open","<soft>"],["free","[gentle]"],["text","大丈夫、ここにいるからね。"],["close","</soft>"]],
+      "descriptions":[["gentle"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["soft",0,3,0]],
+      "diagnostics":[],
+      "plain_text":"大丈夫、ここにいるからね。"
+    },
+    {
+      "name":"own 019: Emphasis on one word",
+      "input":"[confident]この方法なら、<emphasis>必ず</emphasis>うまくいきます。",
+      "tokens":[["free","[confident]"],["text","この方法なら、"],["open","<emphasis>"],["text","必ず"],["close","</emphasis>"],["text","うまくいきます。"]],
+      "descriptions":[["confident"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["emphasis",2,4,0]],
+      "diagnostics":[],
+      "plain_text":"この方法なら、必ずうまくいきます。"
+    },
+    {
+      "name":"own 020: Stress on a key phrase",
+      "input":"[serious]締め切りは<stress>明日の朝</stress>です。",
+      "tokens":[["free","[serious]"],["text","締め切りは"],["open","<stress>"],["text","明日の朝"],["close","</stress>"],["text","です。"]],
+      "descriptions":[["serious"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["stress",2,4,0]],
+      "diagnostics":[],
+      "plain_text":"締め切りは明日の朝です。"
+    },
+    {
+      "name":"own 021: Slow scope for a careful explanation",
+      "input":"[calm]では、もう一度言います。<slow>右に曲がって、二つ目の角です。</slow>",
+      "tokens":[["free","[calm]"],["text","では、もう一度言います。"],["open","<slow>"],["text","右に曲がって、二つ目の角です。"],["close","</slow>"]],
+      "descriptions":[["calm"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["slow",2,4,0]],
+      "diagnostics":[],
+      "plain_text":"では、もう一度言います。右に曲がって、二つ目の角です。"
+    },
+    {
+      "name":"own 022: Fast scope for a rushed line",
+      "input":"[excited]<fast>早く早く、もう始まっちゃうよ!</fast>",
+      "tokens":[["free","[excited]"],["open","<fast>"],["text","早く早く、もう始まっちゃうよ!"],["close","</fast>"]],
+      "descriptions":[["excited"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["fast",1,3,0]],
+      "diagnostics":[],
+      "plain_text":"早く早く、もう始まっちゃうよ!"
+    },
+    {
+      "name":"own 023: Forceful scope for a command",
+      "input":"[angry]<forceful>今すぐ、そこから離れて!</forceful>",
+      "tokens":[["free","[angry]"],["open","<forceful>"],["text","今すぐ、そこから離れて!"],["close","</forceful>"]],
+      "descriptions":[["angry"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["forceful",1,3,0]],
+      "diagnostics":[],
+      "plain_text":"今すぐ、そこから離れて!"
+    },
+    {
+      "name":"own 024: Emphasis inside soft",
+      "input":"<soft>[warm]今日は<emphasis>本当に</emphasis>ありがとう。</soft>",
+      "tokens":[["open","<soft>"],["free","[warm]"],["text","今日は"],["open","<emphasis>"],["text","本当に"],["close","</emphasis>"],["text","ありがとう。"],["close","</soft>"]],
+      "descriptions":[["warm"]],
+      "tag_kinds":["delivery"],
+      "scopes":[["soft",0,7,0],["emphasis",3,5,1]],
+      "diagnostics":[],
+      "plain_text":"今日は本当にありがとう。"
+    },
+    {
+      "name":"own 025: Two scopes in one line",
+      "input":"[excited]<fast>見て見て、</fast>[proud]<emphasis>全部</emphasis>自分で作ったんだよ!",
+      "tokens":[["free","[excited]"],["open","<fast>"],["text","見て見て、"],["close","</fast>"],["free","[proud]"],["open","<emphasis>"],["text","全部"],["close","</emphasis>"],["text","自分で作ったんだよ!"]],
+      "descriptions":[["excited"],["proud"]],
+      "tag_kinds":["delivery","delivery"],
+      "scopes":[["fast",1,3,0],["emphasis",5,7,0]],
+      "diagnostics":[],
+      "plain_text":"見て見て、全部自分で作ったんだよ!"
+    },
+    {
+      "name":"own 026: Whisper with a breath inside",
+      "input":"<whisper>[nervous]静かに。[quick inhale]誰か来る。</whisper>",
+      "tokens":[["open","<whisper>"],["free","[nervous]"],["text","静かに。"],["free","[quick inhale]"],["text","誰か来る。"],["close","</whisper>"]],
+      "descriptions":[["nervous"],["quick inhale"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[["whisper",0,5,0]],
+      "diagnostics":[],
+      "plain_text":"静かに。誰か来る。"
+    },
+    {
+      "name":"own 027: Narration then a quoted line",
+      "input":"[calm narration]彼女は窓の外を見て、小さくつぶやいた。[sad]「もう、春なんだね。」",
+      "tokens":[["free","[calm narration]"],["text","彼女は窓の外を見て、小さくつぶやいた。"],["free","[sad]"],["text","「もう、春なんだね。」"]],
+      "descriptions":[["calm narration"],["sad"]],
+      "tag_kinds":["delivery","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"彼女は窓の外を見て、小さくつぶやいた。「もう、春なんだね。」"
+    },
+    {
+      "name":"own 028: Storytelling with a pause",
+      "input":"[storytelling tone]むかしむかし、ある山の奥に、[brief pause]小さな村がありました。",
+      "tokens":[["free","[storytelling tone]"],["text","むかしむかし、ある山の奥に、"],["free","[brief pause]"],["text","小さな村がありました。"]],
+      "descriptions":[["storytelling tone"],["brief pause"]],
+      "tag_kinds":["delivery","pause"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"むかしむかし、ある山の奥に、小さな村がありました。"
+    },
+    {
+      "name":"own 029: Two lines, two moods",
+      "input":"[cheerful]ただいま![pause]\n[surprised]あれ、誰もいないの?",
+      "tokens":[["free","[cheerful]"],["text","ただいま!"],["free","[pause]"],["text","\n"],["free","[surprised]"],["text","あれ、誰もいないの?"]],
+      "descriptions":[["cheerful"],["pause"],["surprised"]],
+      "tag_kinds":["delivery","pause","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"ただいま!\nあれ、誰もいないの?"
+    },
+    {
+      "name":"own 030: Three lines of a short dialogue",
+      "input":"[curious]これ、何に使うの?\n[thoughtful]うーん、たぶん鍵だと思う。\n[excited]じゃあ、開けてみよう!",
+      "tokens":[["free","[curious]"],["text","これ、何に使うの?\n"],["free","[thoughtful]"],["text","うーん、たぶん鍵だと思う。\n"],["free","[excited]"],["text","じゃあ、開けてみよう!"]],
+      "descriptions":[["curious"],["thoughtful"],["excited"]],
+      "tag_kinds":["delivery","delivery","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"これ、何に使うの?\nうーん、たぶん鍵だと思う。\nじゃあ、開けてみよう!"
+    },
+    {
+      "name":"own 031: Tag after a question mark",
+      "input":"[surprised]本当に?[laughing]信じられない!",
+      "tokens":[["free","[surprised]"],["text","本当に?"],["free","[laughing]"],["text","信じられない!"]],
+      "descriptions":[["surprised"],["laughing"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"本当に?信じられない!"
+    },
+    {
+      "name":"own 032: Tag after an ellipsis",
+      "input":"[sleepy]もう少しだけ……[soft breathy sigh]寝かせて。",
+      "tokens":[["free","[sleepy]"],["text","もう少しだけ……"],["free","[soft breathy sigh]"],["text","寝かせて。"]],
+      "descriptions":[["sleepy"],["soft breathy sigh"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"もう少しだけ……寝かせて。"
+    },
+    {
+      "name":"own 033: Description with and",
+      "input":"[bright and energetic]みなさん、こんにちは!今日も元気にいきましょう!",
+      "tokens":[["free","[bright and energetic]"],["text","みなさん、こんにちは!今日も元気にいきましょう!"]],
+      "descriptions":[["bright and energetic"]],
+      "tag_kinds":["delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"みなさん、こんにちは!今日も元気にいきましょう!"
+    },
+    {
+      "name":"own 034: Slow and deliberate delivery",
+      "input":"[slow and deliberate]一つずつ、順番に確認していきます。",
+      "tokens":[["free","[slow and deliberate]"],["text","一つずつ、順番に確認していきます。"]],
+      "descriptions":[["slow and deliberate"]],
+      "tag_kinds":["delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"一つずつ、順番に確認していきます。"
+    },
+    {
+      "name":"own 035: Tearful line with a sniff-like breath",
+      "input":"[tearful]ごめんね、[deep breath]ちゃんと言えなくて。",
+      "tokens":[["free","[tearful]"],["text","ごめんね、"],["free","[deep breath]"],["text","ちゃんと言えなくて。"]],
+      "descriptions":[["tearful"],["deep breath"]],
+      "tag_kinds":["delivery","event"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"ごめんね、ちゃんと言えなくて。"
+    },
+    {
+      "name":"own 036: Cold then threatening",
+      "input":"[cold]そう。[pause][threatening]二度と、ここには来ないで。",
+      "tokens":[["free","[cold]"],["text","そう。"],["free","[pause]"],["free","[threatening]"],["text","二度と、ここには来ないで。"]],
+      "descriptions":[["cold"],["pause"],["threatening"]],
+      "tag_kinds":["delivery","pause","delivery"],
+      "scopes":[],
+      "diagnostics":[],
+      "plain_text":"そう。二度と、ここには来ないで。"
+    }
+  ]
+}

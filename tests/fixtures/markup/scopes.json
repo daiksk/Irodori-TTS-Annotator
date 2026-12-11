@@ -1,0 +1,179 @@
+{
+  "cases": [
+    {
+      "name":"simple scope",
+      "input":"<soft>やさしく</soft>",
+      "tokens":[["open","<soft>"],["text","やさしく"],["close","</soft>"]],
+      "scopes":[["soft",0,2,0]],
+      "plain_text":"やさしく"
+    },
+    {
+      "name":"scope with text around",
+      "input":"前<emphasis>金曜日</emphasis>後",
+      "tokens":[["text","前"],["open","<emphasis>"],["text","金曜日"],["close","</emphasis>"],["text","後"]],
+      "scopes":[["emphasis",1,3,0]],
+      "plain_text":"前金曜日後"
+    },
+    {
+      "name":"nested scopes",
+      "input":"<soft>a<emphasis>b</emphasis>c</soft>",
+      "tokens":[["open","<soft>"],["text","a"],["open","<emphasis>"],["text","b"],["close","</emphasis>"],["text","c"],["close","</soft>"]],
+      "scopes":[["soft",0,6,0],["emphasis",2,4,1]],
+      "plain_text":"abc"
+    },
+    {
+      "name":"three levels",
+      "input":"<soft><slow><stress>x</stress></slow></soft>",
+      "tokens":[["open","<soft>"],["open","<slow>"],["open","<stress>"],["text","x"],["close","</stress>"],["close","</slow>"],["close","</soft>"]],
+      "scopes":[["soft",0,6,0],["slow",1,5,1],["stress",2,4,2]],
+      "plain_text":"x"
+    },
+    {
+      "name":"sequential scopes",
+      "input":"<soft>a</soft><soft>b</soft>",
+      "tokens":[["open","<soft>"],["text","a"],["close","</soft>"],["open","<soft>"],["text","b"],["close","</soft>"]],
+      "scopes":[["soft",0,2,0],["soft",3,5,0]],
+      "plain_text":"ab"
+    },
+    {
+      "name":"same name nested",
+      "input":"<soft>a<soft>b</soft>c</soft>",
+      "tokens":[["open","<soft>"],["text","a"],["open","<soft>"],["text","b"],["close","</soft>"],["text","c"],["close","</soft>"]],
+      "scopes":[["soft",0,6,0],["soft",2,4,1]],
+      "plain_text":"abc"
+    },
+    {
+      "name":"scope containing free tags",
+      "input":"<soft>[tender, breathy]おかえり。[soft breathy sigh]ただいま。</soft>",
+      "tokens":[["open","<soft>"],["free","[tender, breathy]"],["text","おかえり。"],["free","[soft breathy sigh]"],["text","ただいま。"],["close","</soft>"]],
+      "scopes":[["soft",0,5,0]],
+      "plain_text":"おかえり。ただいま。"
+    },
+    {
+      "name":"crossing scopes both closed",
+      "input":"<soft>a<slow>b</soft>c</slow>",
+      "tokens":[["open","<soft>"],["text","a"],["open","<slow>"],["text","b"],["close","</soft>"],["text","c"],["close","</slow>"]],
+      "scopes":[["soft",0,4,0],["slow",2,6,1]],
+      "plain_text":"abc"
+    },
+    {
+      "name":"crossing with inner unclosed",
+      "input":"<soft>a<slow>b</soft>c",
+      "tokens":[["open","<soft>"],["text","a"],["open","<slow>"],["text","b"],["close","</soft>"],["text","c"]],
+      "scopes":[["soft",0,4,0],["slow",2,null,1]],
+      "plain_text":"abc"
+    },
+    {
+      "name":"crossing three levels",
+      "input":"<soft><slow><fast>a</soft>b</slow>c</fast>",
+      "tokens":[["open","<soft>"],["open","<slow>"],["open","<fast>"],["text","a"],["close","</soft>"],["text","b"],["close","</slow>"],["text","c"],["close","</fast>"]],
+      "scopes":[["soft",0,4,0],["slow",1,6,1],["fast",2,8,2]],
+      "plain_text":"abc"
+    },
+    {
+      "name":"unclosed scope",
+      "input":"<soft>終わらない",
+      "tokens":[["open","<soft>"],["text","終わらない"]],
+      "scopes":[["soft",0,null,0]],
+      "plain_text":"終わらない"
+    },
+    {
+      "name":"unclosed nested",
+      "input":"<soft>a<slow>b",
+      "tokens":[["open","<soft>"],["text","a"],["open","<slow>"],["text","b"]],
+      "scopes":[["soft",0,null,0],["slow",2,null,1]],
+      "plain_text":"ab"
+    },
+    {
+      "name":"unclosed outer with closed inner",
+      "input":"<soft>a<emphasis>b</emphasis>c",
+      "tokens":[["open","<soft>"],["text","a"],["open","<emphasis>"],["text","b"],["close","</emphasis>"],["text","c"]],
+      "scopes":[["soft",0,null,0],["emphasis",2,4,1]],
+      "plain_text":"abc"
+    },
+    {
+      "name":"same name inner closed outer open",
+      "input":"<soft>a<soft>b</soft>c",
+      "tokens":[["open","<soft>"],["text","a"],["open","<soft>"],["text","b"],["close","</soft>"],["text","c"]],
+      "scopes":[["soft",0,null,0],["soft",2,4,1]],
+      "plain_text":"abc"
+    },
+    {
+      "name":"extra close tag",
+      "input":"a</soft>b",
+      "tokens":[["text","a"],["close","</soft>"],["text","b"]],
+      "scopes":[],
+      "plain_text":"ab"
+    },
+    {
+      "name":"extra close after valid pair",
+      "input":"<soft>a</soft>b</soft>",
+      "tokens":[["open","<soft>"],["text","a"],["close","</soft>"],["text","b"],["close","</soft>"]],
+      "scopes":[["soft",0,2,0]],
+      "plain_text":"ab"
+    },
+    {
+      "name":"close before open",
+      "input":"</soft>a<soft>b</soft>",
+      "tokens":[["close","</soft>"],["text","a"],["open","<soft>"],["text","b"],["close","</soft>"]],
+      "scopes":[["soft",2,4,0]],
+      "plain_text":"ab"
+    },
+    {
+      "name":"extra close of other name inside",
+      "input":"<soft>a</slow>b</soft>",
+      "tokens":[["open","<soft>"],["text","a"],["close","</slow>"],["text","b"],["close","</soft>"]],
+      "scopes":[["soft",0,4,0]],
+      "plain_text":"ab"
+    },
+    {
+      "name":"bad scoped tags are ignored",
+      "input":"<Soft>a</soft><soft>b</Soft>",
+      "tokens":[["bad_scoped","<Soft>"],["text","a"],["close","</soft>"],["open","<soft>"],["text","b"],["bad_scoped","</Soft>"]],
+      "scopes":[["soft",3,null,0]],
+      "plain_text":"ab"
+    },
+    {
+      "name":"empty scope",
+      "input":"<soft></soft>",
+      "tokens":[["open","<soft>"],["close","</soft>"]],
+      "scopes":[["soft",0,1,0]],
+      "plain_text":""
+    },
+    {
+      "name":"scope of japanese with newline",
+      "input":"<whisper>ひそひそ\n話す</whisper>\n<fast>早口</fast>",
+      "tokens":[["open","<whisper>"],["text","ひそひそ\n話す"],["close","</whisper>"],["text","\n"],["open","<fast>"],["text","早口"],["close","</fast>"]],
+      "scopes":[["whisper",0,2,0],["fast",4,6,0]],
+      "plain_text":"ひそひそ\n話す\n早口"
+    },
+    {
+      "name":"scope with surrogate pair",
+      "input":"<emphasis>😀</emphasis>🎉<stress>名</stress>",
+      "tokens":[["open","<emphasis>"],["text","😀"],["close","</emphasis>"],["text","🎉"],["open","<stress>"],["text","名"],["close","</stress>"]],
+      "scopes":[["emphasis",0,2,0],["stress",4,6,0]],
+      "plain_text":"😀🎉名"
+    },
+    {
+      "name":"all seven nested",
+      "input":"<soft><whisper><slow><fast><forceful><emphasis><stress>x</stress></emphasis></forceful></fast></slow></whisper></soft>",
+      "tokens":[["open","<soft>"],["open","<whisper>"],["open","<slow>"],["open","<fast>"],["open","<forceful>"],["open","<emphasis>"],["open","<stress>"],["text","x"],["close","</stress>"],["close","</emphasis>"],["close","</forceful>"],["close","</fast>"],["close","</slow>"],["close","</whisper>"],["close","</soft>"]],
+      "scopes":[["soft",0,14,0],["whisper",1,13,1],["slow",2,12,2],["fast",3,11,3],["forceful",4,10,4],["emphasis",5,9,5],["stress",6,8,6]],
+      "plain_text":"x"
+    },
+    {
+      "name":"close order reversed is crossing",
+      "input":"<emphasis><stress>x</emphasis></stress>",
+      "tokens":[["open","<emphasis>"],["open","<stress>"],["text","x"],["close","</emphasis>"],["close","</stress>"]],
+      "scopes":[["emphasis",0,3,0],["stress",1,4,1]],
+      "plain_text":"x"
+    },
+    {
+      "name":"unclosed after crossing close",
+      "input":"<soft><slow>a</soft></slow><fast>b",
+      "tokens":[["open","<soft>"],["open","<slow>"],["text","a"],["close","</soft>"],["close","</slow>"],["open","<fast>"],["text","b"]],
+      "scopes":[["soft",0,3,0],["slow",1,4,1],["fast",5,null,0]],
+      "plain_text":"ab"
+    }
+  ]
+}

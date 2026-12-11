@@ -1,0 +1,36 @@
+# autotag.md の変数に差し込む文。キーは /api/v1/autotag の options の値。
+existing:
+  keep: |-
+    ## 既存のタグ
+
+    本文には、利用者がすでに書いたタグが含まれていることがある。既存のタグは 1 つも消さず、書き換えず、位置も動かさない。既存のタグと重複する・矛盾するタグは足さない（すでに話し方タグがある所に別の話し方タグを足さない）。足りない所にだけ書き足す。
+  replace: |-
+    ## 既存のタグ
+
+    本文にタグは含まれていない。一から付ける。
+
+density:
+  low: |-
+    控えめに付ける。段落や台詞の頭に話し方タグを 1 つ。話し方が大きく変わる所にだけ新しい話し方タグ。音タグは、間や息が演技に欠かせない所にだけ（1 文に 0〜1 個）。区間タグは特に強調したい語にだけ。
+  normal: |-
+    標準的な量で付ける。学習データの書き方に合わせ、短い行（1 文）で 2 個前後、10 秒以上の行（3〜4 文）で 3〜4 個。行の頭の話し方タグは省かない（タグのない行は平板になりやすい）。それ以外のタグは、演技に効く所だけに置く。すべての文の切れ目に息や間を入れる必要はなく、`<emphasis>` も多くの行では要らない。
+  high: |-
+    多めに付ける。息・間・笑い・ため息などの音タグを文の切れ目ごとに置き、感情の細かな変化ごとに話し方タグを置き直す。長い行で 7〜8 個も普通。区間タグも積極的に使う（強調・ゆっくり・早口・囁きの部分）。ただし同じ音タグを機械的に繰り返さない。
+
+use:
+  narration: |-
+    用途はナレーション・朗読。話し方タグは語りの調子（`calm, measured narration`、`calm, reflective narrative tone`、`serious, composed narrative tone`、`warm, smiling tone` など）を中心にし、感情の起伏は控えめに。音タグは間（`pause`、`brief pause`、`long pause`）と静かな息（`soft inhalation`、`soft exhalation`）が中心。山場では `<slow>` や `<emphasis>`。台詞が出てきたら、台詞の頭にその人物の話し方タグを置き、地の文に戻る所で語りの話し方タグを置き直す。
+  conversation: |-
+    用途は会話・トーク・配信。話し方タグは会話の調子（`casual, conversational`、`thoughtful, conversational`、`amused, smiling tone`、`cheerful, polite, smiling tone` など）。言いよどみや考え込み（`brief hesitation`、`drawn-out thinking hum`）、軽い笑い（`light chuckle`、`breathy chuckle`）、息継ぎ（`soft inhalation`、`quick breath`）を自然に挟む。勢いのある所は `<fast>`、強調は `<emphasis>`。
+  acting: |-
+    用途はキャラクターの演技。話し方タグで感情をはっきり名指しする（`tearful, trembling`、`furious, shouting`、`flustered, stammering`、`playfully smug` など）。感情に合った音タグ（泣きなら `shaky inhale`・`sniffle`・`choked sob`、驚きなら `sharp gasp`、怒りなら `sharp inhale`）を添え、感情が切り替わる所で話し方タグを置き直す。叫びは `<forceful>`、慌てた早口は `<fast>`、絞り出す所は `<slow>`。
+  intimate: |-
+    用途は囁き・近い距離の語りかけ（ASMR、寝かしつけなど）。発話全体を `<soft>` か `<whisper>` で囲み、話し方タグは息混じりの柔らかいもの（`gentle, breathy`、`tender, breathy`、`hushed, intimate`、`teasing, breathy`）。息の音（`soft inhale`、`soft breathy exhale`、`soft breathy sigh`）と小さな笑い（`soft breathy giggle`）を多めに、ゆっくりした部分は `<slow>`、長い間は `long pause`。
+
+# 用途ごとに例に使う tag_examples.md の節（見出し）。basic と scoped は常に加える。
+examples:
+  always: ["Basic shapes", "Scoped tags"]
+  narration: ["Narration and reading", "Long texts"]
+  conversation: ["Conversation and talk", "Long texts"]
+  acting: ["Character acting and emotions", "Changing the delivery within a line", "Non-verbal sounds"]
+  intimate: ["Close-mic and whispered speech"]

@@ -1,0 +1,95 @@
+# Irodori-TTS v5 の仕様パック。
+# エディター（TypeScript）とバックエンド（Python）の両方がこのファイルを読む。
+id: irodori-v5
+title: Irodori-TTS v5
+models:
+  - Irodori-TTS-v5-Small
+source:
+  repository: https://github.com/Aratako/Irodori-TTS
+  commit: 8761685dfca6fa5fd56a4f1db0316f8254a4ee6a
+  license: MIT (Copyright (c) 2026 Aratako)
+  files:
+    # 本家 docs/ のファイル。本リポジトリには含めず、`irodori-annotator spec fetch` で
+    # 上の commit から取得し、sha256 で照合する（serve などは、なければ自動で取得する）。
+    tags.csv:
+      from: docs/tags.csv
+      sha256: ae64b4fc5737c9a07749a483f36bcc0bd7d147924135114c5c9f17722eb1e2ea
+    tag_examples.md:
+      from: docs/tag_examples.md
+      sha256: 8bfe5870b0fd21a79076bb5974517b25600cbac3b53941961c3cf8a9bb3e19a7
+
+limits:
+  text_tokens: 1024      # 本文（モデル）
+  input_chars: 4096      # Irodori-TTS-Server の input
+  caption_tokens: 256    # Voice / Style キャプションそれぞれ
+
+tokenizer:
+  # モデルのテキスト用トークナイザー。区間タグ 14 個（開き・閉じ）を特殊トークンとして足して数える。
+  repo: sbintuitions/modernbert-ja-310m
+  add_bos: true
+
+# タグの字句。モデル側の ANNOTATION_TAG_PATTERN と同じ。
+tag_pattern: '\[[^\[\]]*\]|<[^<>]*>'
+
+# 区間タグ。並びは Alt+1〜Alt+7 の割り当て順。
+scoped_tags:
+  - name: soft
+    ja: やわらかく小さな声
+    span: 発話全体か文
+  - name: whisper
+    ja: 囁き
+    span: 発話全体か文、または語句
+  - name: slow
+    ja: ゆっくり
+    span: 発話全体、または語・語句
+  - name: fast
+    ja: 早口
+    span: 節か文
+  - name: forceful
+    ja: 力強く、大きく
+    span: 節か文
+  - name: emphasis
+    ja: 語句の強調
+    span: 1 語か短い語句
+  - name: stress
+    ja: 語の強勢
+    span: 1 語
+
+# [] の中身はカンマで区切った「記述」の並び。
+descriptions:
+  per_tag_typical: [2, 3]   # 1 タグあたりの記述の数の目安
+  words_typical: [1, 3]     # 1 記述あたりの語数の目安
+
+# 記述の種類と分類。dictionary.jsonl にない記述（拒否された記述や利用者の自由記述）は、
+# 次の語彙規則で推定する。
+#   1. 記述を小文字にし、" of " があればその前だけを見る（"soft gasp of surprise" → "soft gasp"）。
+#   2. 最後の語を見出し語とし、event_heads のどれかに当たれば kind は event か pause、category はその分類。
+#   3. 当たらなければ kind は delivery。語のどれかが narration_words に当たれば category は narration、
+#      見出し語が voice_heads に当たれば voice、それ以外は emotion。
+kinds: [delivery, event, pause]
+categories: [emotion, voice, narration, breath, laugh, cry, vocal, pause, other]
+vocabulary:
+  event_heads:
+    pause: [pause, pauses, silence, hesitation, beat]
+    breath: [breath, breaths, breathing, inhale, inhales, inhalation, exhale, exhales, exhalation,
+             sigh, sighs, sighing, gasp, gasps, gasping, panting, pant, pants, huff, huffs, intake,
+             catch, release, gulp, swallow]
+    laugh: [laugh, laughs, laughter, laughing, giggle, giggles, giggling, chuckle, chuckles,
+            chuckling, snicker, snickers, cackle, chortle, titter]
+    cry: [sob, sobs, sobbing, sniffle, sniffles, sniffling, sniff, whimper, whimpers, whimpering,
+          wail, wails, wailing, cry, cries, weep, weeping]
+    vocal: [moan, moans, moaning, groan, groans, groaning, grunt, grunts, hum, hums, humming,
+            vocalization, vocalizations, sound, sounds, noise, noises, squeak, squeaks, scream,
+            screams, shriek, shrieks, squeal, squeals, yelp, yawn, yawning, cough, coughs, coughing,
+            kiss, kisses, kissing, smack, click, clicks, tsk, snort, scoff, whine, slurp, lick,
+            licking, hiccup, clear, exclamation]
+  voice_heads: [voice, pitch, fry, breathy, breathless, hushed, strained, trembling, shaky, raspy,
+                husky, nasal, quiet, loud, soft, murmur, murmuring, whisper, whispering, whispered,
+                shout, shouting, delivery, register, timbre]
+  narration_words: [narration, narrative, narrator, narrating, newsreading, storytelling]
+
+# 置き場所の規則（検査 F3-4 の「語中のタグ」に使う）。
+# [] のタグは、行頭・行末・他のタグの隣、または直前の文字が after_chars のどれかのときに置ける。
+# それ以外の位置で、直後も本文の文字（after_chars 以外）なら「語中」と見なして注意を出す。
+placement:
+  after_chars: "、。，．,.…‥！？!?」』）)】〕ー〜～♪♡　 \n"
