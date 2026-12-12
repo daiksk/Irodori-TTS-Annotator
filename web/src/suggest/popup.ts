@@ -38,6 +38,11 @@ interface PopupState {
 let ctl: AbortController | null = null;
 let viewRef: EditorView | null = null;
 
+/** ポップアップを開いたエディター（位置の計算に使う）。 */
+export function popupView(): EditorView | null {
+  return viewRef;
+}
+
 export const usePopup = create<PopupState>((set, get) => ({
   open: false,
   from: 0,

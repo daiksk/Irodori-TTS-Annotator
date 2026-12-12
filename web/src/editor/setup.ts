@@ -14,6 +14,7 @@ import { markupField } from "./markupState";
 import { openSuggestAt } from "../suggest/popup";
 import { scopeToolbar } from "./toolbar";
 import { autotagExtension } from "./autotagField";
+import { tooltipSpaceExtension } from "./tooltipSpace";
 
 export const envCompartment = new Compartment();
 
@@ -45,6 +46,7 @@ export function createExtensions(env: EditorEnv, cb: EditorCallbacks): Extension
     EditorState.allowMultipleSelections.of(false),
     bracketInput,
     scopedInputHandler,
+    tooltipSpaceExtension(),
     completionExtension(),
     lintExtension(cb.onLint),
     scopeToolbar,

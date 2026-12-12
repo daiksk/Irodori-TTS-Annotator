@@ -526,7 +526,9 @@ kbd {
 .cm-editor .cm-tooltip-autocomplete > ul {
   font-family: var(--font-ui);
   max-height: 18em;
-  min-width: 340px;
+  /* 狭い画面では画面幅に収める（左右の余白 6px ずつ。tooltipSpace.ts） */
+  min-width: min(340px, calc(100vw - 12px));
+  max-width: min(700px, calc(100vw - 12px));
 }
 .cm-editor .cm-tooltip-autocomplete > ul > li {
   display: flex;
@@ -541,6 +543,9 @@ kbd {
 }
 .cm-editor .cm-completionLabel {
   flex: 0 1 auto;
+  min-width: 3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .cm-editor .cm-completionDetail {
   display: none;
@@ -552,6 +557,8 @@ kbd {
 .cm-cand-meta {
   margin-left: auto;
   padding-left: 14px;
+  min-width: 0;
+  max-width: 50%;
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
@@ -559,7 +566,13 @@ kbd {
   color: var(--muted);
   white-space: nowrap;
 }
+.cm-cand-ja {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .cm-cand-kind {
+  flex: 0 0 auto;
   font-size: 10.5px;
   padding: 0 6px;
   border-radius: 999px;
@@ -570,6 +583,7 @@ kbd {
 .cm-cand-kind-pause { color: var(--c-pause); }
 .cm-cand-kind-scope { color: var(--c-whisper); }
 .cm-editor .cm-completionIcon {
+  flex: 0 0 auto;
   width: 1em;
   opacity: 1;
 }
@@ -945,6 +959,8 @@ kbd {
 }
 .popup-body {
   overflow: auto;
+  /* 端までスクロールしても、後ろのエディターやページを動かさない */
+  overscroll-behavior: contain;
   padding: 4px 8px 8px;
 }
 .popup-clause h4 {
@@ -2019,6 +2035,16 @@ kbd {
     min-height: 40px;
     display: flex;
     align-items: center;
+    line-height: 1.35;
+  }
+  /* 幅が足りないとき、記述は省略せずに折り返す（訳のほうを省略する） */
+  .cm-editor .cm-completionLabel {
+    flex: 1 1 auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .cm-cand-meta {
+    padding-left: 8px;
   }
 }
 @media (hover: none) {

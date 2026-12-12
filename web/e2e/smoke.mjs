@@ -750,6 +750,66 @@ for (const mobile of [false, true]) {
   await mcheck("浮動ツールバーをタップして区間タグで囲める", async () => /<whisper>/.test(await mdoc()) && (await mdoc()) !== before);
   await m.keyboard.press("Control+z");
 
+  // 補完の候補：画面の外や下端のバーの下に出ない（低い画面で、文末＝画面の下のほうに出す）
+  await m.setViewportSize({ width: 390, height: 480 });
+  await m.waitForTimeout(200);
+  await m.click(".cm-content");
+  await m.keyboard.press("Control+End");
+  await m.keyboard.type("[");
+  await m.waitForSelector(".cm-tooltip-autocomplete li", { timeout: 4000 });
+  await m.waitForTimeout(200);
+  await mcheck("補完の候補は画面の内側で、下端のバーに重ならない", async () => {
+    const r = await m.evaluate(() => {
+      const t = document.querySelector(".cm-tooltip-autocomplete").getBoundingClientRect();
+      const bar = document.querySelector(".sheet-bar").getBoundingClientRect();
+      return { l: t.left, r: t.right, t: t.top, b: t.bottom, w: innerWidth, barTop: bar.height > 0 ? bar.top : innerHeight };
+    });
+    return r.l >= 0 && r.r <= r.w && r.t >= 0 && r.b <= r.barTop;
+  });
+  await mshot("completion");
+  await m.keyboard.press("Escape");
+  await m.keyboard.press("Control+z");
+  // 日本語のタグの英語候補ポップアップ：文末のタグで開いても、下に見切れない
+  await m.keyboard.press("Control+End");
+  await m.keyboard.type("[小さく, ため息");
+  await m.keyboard.press("Escape");
+  await tap(".cm-bulb");
+  await m.waitForSelector(".popup .cand", { timeout: 6000 });
+  await m.waitForTimeout(200);
+  await mcheck("英語候補のポップアップは画面の内側で、下端のバーに重ならない", async () => {
+    const r = await m.evaluate(() => {
+      const p = document.querySelector(".popup").getBoundingClientRect();
+      const bar = document.querySelector(".sheet-bar").getBoundingClientRect();
+      const foot = document.querySelector(".popup-foot .btn").getBoundingClientRect();
+      return { l: p.left, r: p.right, t: p.top, b: p.bottom, w: innerWidth, barTop: bar.height > 0 ? bar.top : innerHeight, footB: foot.bottom };
+    });
+    return r.l >= 0 && r.r <= r.w && r.t >= 0 && r.b <= r.barTop && r.footB <= r.barTop;
+  });
+  await mshot("ja-popup");
+  {
+    // 指で候補の一覧をスクロールでき、先頭に戻されない
+    const cdp = await ctx.newCDPSession(m);
+    const b = await box(".popup-body");
+    const x = b.x + b.width / 2;
+    const y0 = b.y + b.height * 0.85;
+    const y1 = b.y + b.height * 0.15;
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: y0 }] });
+    for (let i = 1; i <= 12; i++) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y0 + ((y1 - y0) * i) / 12 }] });
+      await m.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await m.waitForTimeout(400);
+    const st = () => m.evaluate(() => document.querySelector(".popup-body").scrollTop);
+    const s1 = await st();
+    await m.waitForTimeout(300);
+    await mcheck("英語候補の一覧を指でスクロールでき、位置が戻されない", async () => s1 > 0 && (await st()) === s1);
+    await cdp.detach();
+  }
+  await m.keyboard.press("Escape");
+  await m.setViewportSize({ width: 390, height: 844 });
+  await m.waitForTimeout(200);
+
   // 自動タグ付け：前へ・採用・棄却・次へ
   await m.click(".cm-content");
   await m.keyboard.press("Control+a");
